@@ -1,0 +1,77 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper functions
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isEmailVerified() {
+      return request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Pelatihan collection
+    match /pelatihan/{pelatihanId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && 
+        incoming().nama_pelatihan is string && 
+        incoming().nama_pelatihan.size() > 0 && 
+        incoming().nama_pelatihan.size() <= 200;
+      allow update: if isSignedIn() && 
+        incoming().nama_pelatihan is string && 
+        incoming().nama_pelatihan.size() > 0 && 
+        incoming().nama_pelatihan.size() <= 200;
+      allow delete: if isSignedIn();
+    }
+
+    // Jenis Peserta collection
+    match /jenis_peserta/{jenisId} {
+      allow read: if isSignedIn();
+      allow create: if isSignedIn() && 
+        incoming().nama_jenis is string && 
+        incoming().nama_jenis.size() > 0 && 
+        incoming().nama_jenis.size() <= 100;
+      allow update: if isSignedIn() && 
+        incoming().nama_jenis is string && 
+        incoming().nama_jenis.size() > 0 && 
+        incoming().nama_jenis.size() <= 100;
+      allow delete: if isSignedIn();
+    }
+
+    // Peserta collection
+    match /peserta/{pesertaId} {
+      allow read: if isSignedIn();
+      
+      function isValidPeserta(data) {
+        return data.nama is string && data.nama.size() <= 200 &&
+               data.alamat is string && data.alamat.size() <= 500 &&
+               data.tahun is number &&
+               data.pelatihan_id is string &&
+               data.jenis_peserta_id is string &&
+               (!('normalized_nama' in data) || data.normalized_nama is string) &&
+               (!('normalized_alamat' in data) || data.normalized_alamat is string);
+      }
+
+      allow create: if isSignedIn() && isValidPeserta(incoming());
+      allow update: if isSignedIn() && isValidPeserta(incoming());
+      allow delete: if isSignedIn();
+    }
+  }
+}

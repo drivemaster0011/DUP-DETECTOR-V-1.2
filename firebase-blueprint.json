@@ -1,0 +1,51 @@
+{
+  "entities": {
+    "Peserta": {
+      "title": "Peserta",
+      "description": "Data peserta pelatihan",
+      "type": "object",
+      "properties": {
+        "nama": { "type": "string" },
+        "alamat": { "type": "string" },
+        "tahun": { "type": "number" },
+        "pelatihan_id": { "type": "string" },
+        "jenis_peserta_id": { "type": "string" },
+        "normalized_nama": { "type": "string" },
+        "normalized_alamat": { "type": "string" }
+      },
+      "required": ["nama", "alamat", "tahun", "pelatihan_id", "jenis_peserta_id"]
+    },
+    "Pelatihan": {
+      "title": "Pelatihan",
+      "description": "Daftar jenis pelatihan",
+      "type": "object",
+      "properties": {
+        "nama_pelatihan": { "type": "string" }
+      },
+      "required": ["nama_pelatihan"]
+    },
+    "JenisPeserta": {
+      "title": "JenisPeserta",
+      "description": "Daftar jenis sumber data peserta (Musrenbang, POKIR, dll)",
+      "type": "object",
+      "properties": {
+        "nama_jenis": { "type": "string" }
+      },
+      "required": ["nama_jenis"]
+    }
+  },
+  "firestore": {
+    "/peserta": {
+      "schema": "Peserta",
+      "description": "Koleksi data peserta"
+    },
+    "/pelatihan": {
+      "schema": "Pelatihan",
+      "description": "Koleksi daftar pelatihan"
+    },
+    "/jenis_peserta": {
+      "schema": "JenisPeserta",
+      "description": "Koleksi jenis sumber data peserta"
+    }
+  }
+}

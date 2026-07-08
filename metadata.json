@@ -1,0 +1,8 @@
+{
+  "name": "Remix: Remix: Sistem Deteksi Duplikasi Peserta Pelatihan",
+  "description": "Aplikasi untuk mendeteksi duplikasi peserta pelatihan berdasarkan kemiripan nama dan alamat dalam rentang waktu 3 tahun terakhir menggunakan fuzzy matching.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
